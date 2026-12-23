@@ -181,7 +181,7 @@ Entry shape: *What changed* · *Why* · *What is settled* · *What is not settle
 *What changed.* Merged changes wait in `docs/RELEASE-NOTES.md`, which the next release's notes are written from; Grid HQ shows a copy. CI no longer runs on a documents-only pull request, or on a push to `main`.
 *What is settled.* The `Android release` workflow is run only when the owner says release. A merged change a user would notice adds one line under Unreleased in the same commit. The session that merges checks the HQ copy. The app is looked at once on a large screen before a release. The gate (`flutter analyze`, `flutter test`) still runs on every pull request that changes anything but documents. The merged tree is not tested again, and the `Android release` workflow runs `flutter analyze` but not `flutter test`.
 *Not settled.* Nothing here changes G-018, who merges, or who uploads (G-022).
-*Paths not taken.* Keeping the run on `main`: every change reaches `main` through a pull request that already passed it, and each run costs minutes on a private repository.
+*Paths not taken.* Keeping the run on `main`: every change reaches `main` through a pull request that already passed it, so the second run mostly repeats the first.
 
 ## §9 Superseded index
 
