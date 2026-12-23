@@ -1,11 +1,15 @@
-# The gate on every PR and every push to main (ARCHITECTURE.md §6).
+# The gate on every PR that changes more than documents (ARCHITECTURE.md §6, G-023).
+# Nothing runs on a push to main: the change already passed here as a PR.
 # A check, not a deployment: nothing is built for release here.
 name: Quality
 
 on:
   pull_request:
-  push:
-    branches: [main]
+    # A PR that touches only these starts no job: the gate reads none of them.
+    paths-ignore:
+      - "**.md"
+      - "privacy.html"
+      - "_config.yml"
 
 permissions:
   contents: read
