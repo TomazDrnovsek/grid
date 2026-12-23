@@ -7,7 +7,7 @@ Reconstructed from the code on 2026-10-06 (G-001). The narrative of how it got h
 The hard constraints are `CLAUDE.md` §2. Their consequences for the architecture:
 - No backend, no network calls by the app. The only external request is the browser opening a link.
 - All state is on the device: SQLite, SharedPreferences, the app's documents directory, and a user-chosen backup folder.
-- Zero running cost. GitHub (private repository: Actions minutes count against the account's allowance), the Google Play developer account and one page on bauhaussuite.com for the privacy policy (G-024) are the only services.
+- Zero running cost. GitHub (public repository: Actions minutes and Pages are free) and the Google Play developer account are the only services.
 
 ## §2 Stack as implemented — and the file that proves each row
 
@@ -62,5 +62,5 @@ The procedure is `OPERATIONS.md` §3. Before dispatching a release, the PR that 
 
 - `main` is what releases are built from. Every change is a branch (`claude/…` for cloud sessions) and a PR; the owner merges.
 - LF line endings everywhere (`.gitattributes`).
-- The privacy policy is served by bauhaussuite.com, from its own repository (G-024, `OPERATIONS.md` §4). GitHub Pages is off, so `_config.yml` (G-009) has no effect.
-- Nothing deploys on merge. A release is a manual workflow run followed by a manual Play Console upload.
+- GitHub Pages serves the repository root of `main` with Jekyll: `privacy.html` and the `README.md` index. The documents are excluded (`_config.yml`, G-009).
+- Nothing deploys on merge except Pages. A release is a manual workflow run followed by a manual Play Console upload.

@@ -8,7 +8,7 @@ Grid is an Android app for planning a photo feed: the owner of a social profile 
 
 Stack: Flutter 3.32.8 (Dart 3.8.1), Riverpod 2, freezed, sqflite, a Kotlin `MethodChannel` for Storage Access Framework backups. What it does: `SPEC.md`. How it is built: `ARCHITECTURE.md`. How it is released and run: `OPERATIONS.md`.
 
-`README.md` is not documentation. It is the repository's front page, private since the repository is (G-024). Its content and its absolute links are set by G-019; a change to the definition or the promise in `SPEC.md` §0 updates it in the same PR.
+`README.md` is not documentation. It is the public landing page: the index GitHub Pages serves for this repository and the repository's front page. Its content and its absolute links are set by G-019; a change to the definition or the promise in `SPEC.md` §0 updates it in the same PR.
 
 ## 2. Hard constraints
 
@@ -18,7 +18,7 @@ These hold until a dated entry in `DECISIONS.md` says otherwise. If a task requi
 2. **Addresses never change** (§6). Users' photos, saves and backups depend on them.
 3. **The version code only goes up.** It is the `+N` of `version:` in `pubspec.yaml` (G-005). It must exceed every code already uploaded to Play; Play Console is the authority on which codes are used.
 4. **Everything stays on the device.** No analytics, ads, tracking, accounts or uploads by the app. The only network use is opening an external link. A change to this also changes `privacy.html` and the Play Data safety form, both owner-approved.
-5. **The privacy policy registered in Play Console is `https://bauhaussuite.com/grid/privacy`** (G-024). It is one page of the `TomazDrnovsek/bauhaussuite.com` repository, `src/pages/grid/privacy.astro`; that address never moves. `privacy.html` here is the policy's text of record. The two say the same words: a change to one is a change to both, made only with the owner's explicit approval, quoted in the PR. This repository stays private.
+5. **`privacy.html` is the live privacy-policy URL registered in Play Console**, served by GitHub Pages from `main` (G-003). Never move, rename or delete it. Its text changes only with the owner's explicit approval, quoted in the PR. The repository stays public while Pages serves it.
 6. **The target API level meets Google Play's current requirement** (G-004).
 7. **Every change is a branch and a PR.** Nothing is pushed to `main` directly. The owner decides when a PR merges; a session merges it only when the owner tells it to in the conversation (G-011).
 8. **Release bundles come only from the `android-release` workflow run on `main`** (G-007). A session never produces a bundle for upload and never handles the real key.
@@ -73,7 +73,7 @@ Then: the gate is green, the PR is open, the CI result is read (the failing step
 - SQLite database file `photos.db` and its schema (`lib/services/photo_database.dart`). A shipped table or column is never renamed, removed or given a new meaning. A new one arrives only through a versioned, additive migration that leaves every existing row's values as they were (G-016).
 - SharedPreferences keys, read live: `git grep -nE "static const String _[a-zA-Z]*[Kk]ey"` in `lib/`. That includes the legacy keys a migration still reads.
 - The backup folder layout and `manifest.json` / `manifest.json.tmp` names and format (`lib/repositories/cloud_manifest_repository.dart`, `lib/models/backup_models.dart`). A shipped key keeps its name and meaning. A new key is optional, and `version` stays 1 while older app versions must still read the backup (G-016).
-- The privacy policy's address, `https://bauhaussuite.com/grid/privacy` (G-024).
+- `privacy.html` at the repository root.
 - The upload key alias `upload`, and the three Actions secret names in `OPERATIONS.md` §1.
 
 Words, which may change: the app's display name, copy, the repository name.

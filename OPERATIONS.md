@@ -6,10 +6,10 @@ Secret **values** never appear in this repository. A row existing does not mean 
 
 | What | Identifier |
 | --- | --- |
-| Repository | `TomazDrnovsek/grid` (private, G-024); releases built from `main` |
+| Repository | `TomazDrnovsek/grid` (public, G-003); releases built from `main` |
 | Application id | `si.tomazdrnovsek.grid` |
 | Play Console | developer account `8350335014670061178`, app `4972888801958749616` |
-| Privacy policy URL (registered in Play) | `https://bauhaussuite.com/grid/privacy` |
+| Privacy policy URL (registered in Play) | `https://tomazdrnovsek.github.io/grid/privacy.html` |
 | Upload key | alias `upload`, PKCS12; certificate SHA-1 `CA:5B:CB:6F:E5:80:2F:07:9E:59:E5:59:70:3D:5D:5D:71:01:4B:FD`; SHA-256 `CC:8D:AD:A6:5B:E8:27:ED:CB:90:54:6A:D5:1D:66:57:0C:6B:F8:71:84:46:78:5D:CB:81:80:F5:70:B8:4C:23` |
 | App signing key | held by Google (Play App Signing). Its certificate is in Play Console → Test and release → App integrity |
 | Actions secret | `ANDROID_KEYSTORE_BASE64` — the upload keystore file as plain base64, made with the PowerShell line below |
@@ -30,7 +30,7 @@ The certificate fingerprints are public facts about a public certificate. They a
 
 ## §2 Delivery of a change
 
-Branch → `flutter analyze` and `flutter test` → PR → CI (`quality.yml`) green, or the failing step read → owner merges (G-010). A merge deploys nothing. A merged change reaches users only through a release (§3).
+Branch → `flutter analyze` and `flutter test` → PR → CI (`quality.yml`) green, or the failing step read → owner merges (G-010). A merge deploys nothing except the GitHub Pages site (§4). A merged change reaches users only through a release (§3).
 
 ## §3 Release
 
@@ -49,11 +49,10 @@ Only on the owner's word "release" (G-023). The notes are written from `docs/REL
 
 Upload is manual by decision (G-007). Nothing uploads to Play automatically (G-022).
 
-## §4 The privacy policy page
+## §4 GitHub Pages
 
-- The page is `src/pages/grid/privacy.astro` in `TomazDrnovsek/bauhaussuite.com`; Vercel serves it (G-024). GitHub Pages is off for this repository and nothing here is served to the public.
-- To change the words (owner's approval first): edit `privacy.html` here and that page there, so both read the same. A merge to that repository's `main` puts the page live. Then check that `https://bauhaussuite.com/grid/privacy` answers 200 without signing in and shows the new words.
-- The address itself is set in Play Console → App content → Privacy policy. It changes only if the page must move.
+- Source: `main`, repository root, Jekyll. It serves `privacy.html` and renders `README.md` as the index. The documents are excluded by `_config.yml` (G-009).
+- After any PR that touches `_config.yml`, `privacy.html` or a root Markdown file, check two things after the merge. First, the run named "pages build and deployment" under Actions is green. Second, `https://tomazdrnovsek.github.io/grid/privacy.html` loads. A failed Pages build leaves the last good site up but stops updates.
 
 ## §5 Runbooks
 

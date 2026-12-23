@@ -21,6 +21,12 @@ Entry shape: *What changed* · *Why* · *What is settled* · *What is not settle
 *What is settled.* The id is an address (CLAUDE.md §6). The upload key is the only key a release is signed with. Losing it is recoverable through Play Console's upload-key reset, at the cost of time (`OPERATIONS.md` §5).
 *Verified (2026-10-06).* The upload key certificate shown in Play Console → App integrity matches the keystore on the owner's clone (SHA-1 and SHA-256). The bundle of production 1.0.3 (6) on that clone carries the same certificate.
 
+**G-003 — The privacy policy is `privacy.html` at the repository root, served by GitHub Pages, so the repository stays public (reconstructed; 2025-08-25).** Play Console's privacy-policy URL is `https://tomazdrnovsek.github.io/grid/privacy.html`. GitHub Pages serves it from this repository's root with Jekyll.
+
+*What is settled.* The file's path is an address. The repository stays public: on GitHub's free plan, Pages does not serve private repositories. The cloud-first guide's "private repository" default is set aside for Grid on this ground.
+*Verified (2026-10-06).* The URL read in Play Console → App content → Privacy policy. The page answered 200 with the policy; the Pages root answered 200 with Jekyll's rendering of `README.md`.
+*Paths not taken.* A private repository with the policy hosted elsewhere: it changes a registered URL for no product gain.
+
 **G-004 — Compile and target SDK 36, minimum SDK 21 (reconstructed; shipped 2026-07-22 in 1.0.3 (6)).** Set on the owner's clone in a 2026-07-22 session with Google's Antigravity agent (its notes are kept verbatim in `docs/history/2026-07-22-antigravity/`).
 
 *Why.* Target 36 is Google Play's requirement for new apps and updates from 31 Aug 2026. `minSdk 21` was set explicitly after Play Console reported a large drop in supported devices. The session's notes give the reason as Flutter's default minimum moving up; that diagnosis is the session's, not verified here.
@@ -177,19 +183,10 @@ Entry shape: *What changed* · *Why* · *What is settled* · *What is not settle
 *Not settled.* Nothing here changes G-018, who merges, or who uploads (G-022).
 *Paths not taken.* Keeping the run on `main`: every change reaches `main` through a pull request that already passed it, and each run costs minutes on a private repository.
 
-**G-024 — The privacy policy is served at `https://bauhaussuite.com/grid/privacy`, and this repository stays private (2026-12-23; supersedes G-003).** Found on 2026-12-23: the repository is private and GitHub Pages is off, so the policy address registered in Play Console answered 404 on the live store listing.
-
-*What changed.* The policy has its own page on bauhaussuite.com, built from `src/pages/grid/privacy.astro` in `TomazDrnovsek/bauhaussuite.com` (its BW-024). The words are `privacy.html`'s, unchanged (G-015).
-*Why.* Google Play needs a policy that opens for anyone, the owner keeps this repository private, and the site is already paid for and public.
-*What is settled.* The address never moves. `privacy.html` stays here as the text of record, and both change together. `_config.yml` is kept but has no effect while Pages is off. The app holds no link to the policy, so no release is needed.
-*Paths not taken.* Making the repository public again. `https://bauhaussuite.com/privacy`: it covers the four Bauhaus games and says they do not ask for photos, which is untrue of Grid.
-
 ## §9 Superseded index
 
 | ID | Subject | Superseded by |
 | --- | --- | --- |
-| G-003 | The privacy policy served by GitHub Pages from this repository, kept public for it | G-024 |
-| G-009, G-019 (Pages clauses only) | What GitHub Pages serves: `README.md` as a public index, the exclusions | G-024 |
 | G-006 (CI trigger clause only) | When the gate runs in CI | G-023 |
 | G-020 | The regenerated macOS plugin registrant is committed | G-021 |
 | G-018 (Backlog and D-1 clause only) | What stays in the Backlog and §12 | G-022 |
