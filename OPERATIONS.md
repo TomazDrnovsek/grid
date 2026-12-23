@@ -34,6 +34,8 @@ Branch → `flutter analyze` and `flutter test` → PR → CI (`quality.yml`) gr
 
 ## §3 Release
 
+Only on the owner's word "release" (G-023). The notes are written from `docs/RELEASE-NOTES.md`, which also holds the release checklist.
+
 1. **Bump the version** in a PR: `pubspec.yaml` `version: <name>+<code>`. The code must be higher than every code in Play Console → Test and release → Latest releases and bundles, testing tracks included. Merge it.
 2. **Build.** GitHub → Actions → **Android release** → Run workflow (branch `main`). On the phone: GitHub app → the repository → Actions → Android release → Run workflow. It takes about 10–15 minutes.
 3. **Read the run.** A green run ends with a summary naming the version name, code and certificate SHA-1. A red run: open the failing step. "Secrets missing", "not main" and "certificate mismatch" are deliberate refusals with their reason printed.

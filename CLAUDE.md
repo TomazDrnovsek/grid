@@ -35,6 +35,7 @@ A green gate is a floor, never a verdict. The only screen an automated check mou
 
 ## 4. Working rules
 
+- **A store build only when the owner says release** (G-023). A merged change a user would notice adds one line under Unreleased in `docs/RELEASE-NOTES.md` in the same commit; the session that merges then checks the HQ copy, as that file says.
 - Change only what was asked (GUARDRAILS 1). An improvement you notice is a proposal in the report, not a change.
 - Grep before scoping anything shared. A search returning zero is not absence (GUARDRAILS 3).
 - A recorded diagnosis — in `DECISIONS.md`, `docs/DEBT.md`, a comment or a brief — is a claim. Verify the symptom before fixing the stated cause.
@@ -60,6 +61,7 @@ A change is finished when the PR that carries it also carries every document it 
 | touches the release procedure, a secret's name, an identifier | `OPERATIONS.md` |
 | involved a mistake, a wrong diagnosis, a corrected premise | `docs/incidents.md`, same task |
 | edits a generated-code source | the regenerated files |
+| merges, and a user would notice it | one line under Unreleased in `docs/RELEASE-NOTES.md`, same commit |
 | is a release | `pubspec.yaml` `version:` (name and code), per `OPERATIONS.md` §3; the report gives the owner release notes ready to paste (`OPERATIONS.md` §3 step 5) |
 
 Then: the gate is green, the PR is open, the CI result is read (the failing step, if red), and the report says what was verified and how, with any unmade decision at the **top**. Commit subjects are imperative (`Fix the hue map toggle on restore`). Push the branch and open a PR. Do not merge unless the owner tells you to (G-011).
@@ -104,6 +106,7 @@ Words, which may change: the app's display name, copy, the repository name.
 | `ARCHITECTURE.md` | How it is built: stack with proving files, data, packaging, quality gate, delivery | Release steps (→ OPERATIONS) |
 | `OPERATIONS.md` | Identifiers, secret names (never values), the release procedure, runbooks | Secret values |
 | `GUARDRAILS.md` | Failure patterns and the rules against them | The incident narrative (→ docs/incidents.md) |
+| `docs/RELEASE-NOTES.md` | What the next release carries, where Google Play stands, the HQ copy | The release procedure (→ OPERATIONS) |
 | `docs/DEBT.md` | Known wrong, stale or unfinished things that are not decisions; deleted when fixed | Open questions, unverified claims |
 | `docs/incidents.md` | Every mistake, in order | Rules |
 | `docs/claude-project-instructions.md` | The chat Project's instructions, state-free | State |
