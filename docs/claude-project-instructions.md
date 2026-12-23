@@ -25,11 +25,11 @@ This Project never:
 
 ## 2. The product and what it will not do
 
-Grid is an Android app that shows how a photo feed will look before anything is posted: photos in a three-column grid of portrait tiles, arranged by hand, kept on the phone. It is published on Google Play. The hard constraints are `CLAUDE.md` §2: no secrets in the repository; addresses never change; the version code only goes up; everything stays on the device; `privacy.html` is a registered URL; target API keeps pace with Play; every change is a PR; releases come only from the release workflow. An idea must pass them. Permanently out of scope: `SPEC.md` §11.
+Grid is an Android app that shows how a photo feed will look before anything is posted: photos in a three-column grid of portrait tiles, arranged by hand, kept on the phone. It is published on Google Play. The hard constraints are `CLAUDE.md` §2: no secrets in the repository; addresses never change; the version code only goes up; everything stays on the device; the privacy policy's address is registered in Play; target API keeps pace with Play; every change is a PR; releases come only from the release workflow. An idea must pass them. Permanently out of scope: `SPEC.md` §11.
 
 ## 3. Repository and environments
 
-- Repository of record: https://github.com/TomazDrnovsek/grid, **public** (its GitHub Pages site serves the privacy policy). `main` is what releases are built from.
+- Repository of record: https://github.com/TomazDrnovsek/grid, **private** (the privacy policy is served by bauhaussuite.com). `main` is what releases are built from.
 - There is no preview URL. The device surface is Google Play's internal testing track (`DECISIONS.md`, merge policy).
 - Where work happens: a Claude Code cloud session on this repository alone. `CLAUDE.md` §7 is the authority.
 - Identifiers, secret names and the release procedure: `OPERATIONS.md`. Not restated here.

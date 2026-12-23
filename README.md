@@ -5,5 +5,5 @@ Grid is an Android app that shows how a photo feed will look before anything is 
 Your photos never leave your phone. No account, no sign-up, works offline.
 
 - [Get it on Google Play](https://play.google.com/store/apps/details?id=si.tomazdrnovsek.grid)
-- [Privacy policy](https://tomazdrnovsek.github.io/grid/privacy.html)
+- [Privacy policy](https://bauhaussuite.com/grid/privacy)
 - [What the app does, in full](https://github.com/TomazDrnovsek/grid/blob/main/SPEC.md)
