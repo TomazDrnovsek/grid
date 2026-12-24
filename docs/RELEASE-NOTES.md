@@ -23,6 +23,13 @@ merge and whatever the task was:
    lines: [{ ref, stores: ["play"], text }] }`: `commit` the SHA from step 1,
    `syncedAt` now in ISO 8601, `stores` the table below and `lines` the
    Unreleased list. Otherwise write nothing.
+4. The After Four Studio HQ keeps its own count, and offers Build only when it
+   is above 0. In artifact `c1a9072f-82c9-4876-b99c-a66419b41caf`, read the
+   document `data/hq/releases/grid`; if it differs from this file, `update` it
+   (pinned to the version read): `waiting` the number of Unreleased lines,
+   `waiting_text` the same in words by store (for example `2 changes for Google
+   Play`, empty at 0), `synced` now in ISO 8601, and after a build also `play`.
+   Touch no other document there.
 
 The report says whether the copy moved. A session that cannot reach the board
 says so.
